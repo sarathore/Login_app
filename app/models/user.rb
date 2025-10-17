@@ -1,7 +1,7 @@
 require 'digest'
 
 class User < ApplicationRecord
-  attr_accessor :password, :password_digest
+  attr_accessor :password
   before_save :hash_password
   validates :name, presence: true
   validates :email, presence: true, uniqueness: true
