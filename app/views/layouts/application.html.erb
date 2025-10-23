@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Login App" %></title>
+    <title><%= content_for(:title) || "User Login" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -23,6 +23,27 @@
   </head>
 
   <body>
-    <%= yield %>
+    <% if logged_in? %>
+      <nav class="navbar">
+        <div class="container">
+          <span class="navbar-brand">Welcome, <%= current_user.name %></span>
+          <div class="navbar-nav">
+            <%= link_to "Edit Profile", users_path, class: "nav-link" %>
+            <%= button_to "Logout", logout_path, method: :delete, class: "nav-link btn btn-link" %>
+          </div>
+        </div>
+      </nav>
+    <% end %>
+
+    <div class="container">
+      <% if flash[:notice] %>
+        <div class="alert alert-success"><%= flash[:notice] %></div>
+      <% end %>
+      <% if flash[:error] %>
+        <div class="alert alert-danger"><%= flash[:error] %></div>
+      <% end %>
+      
+      <%= yield %>
+    </div>
   </body>
 </html>

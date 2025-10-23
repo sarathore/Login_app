@@ -7,14 +7,14 @@ Rails.application.routes.draw do
 
   root "sessions#new"
 
-  get "/signup", to: "users#new"
-  post "/signup", to: "users#create"
+  resources :users, expect: [:destroy] 
+  
+  get '/signup', to: 'users#new', as: :signup
 
-  get "/login", to: "sessions#new"
-  post "/login", to: "sessions#create"
-  delete "/logout", to: "sessions#destroy"
+  resources :sessions
+  delete '/logout', to: 'sessions#destroy', as: :logout
 
-  get "/home", to: "home#index"
+  get "/home", to: "home#index", as: :home
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest

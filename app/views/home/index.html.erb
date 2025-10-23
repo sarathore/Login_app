@@ -1,17 +1,28 @@
 <div class="home-container">
-  <% if flash[:notice] %>
-    <div class="notice">
-      <%= flash[:notice] %>
-    </div>
-  <% end %>
-
-  <h2>Welcome! <%= current_user.name %></h2>
-  
-  <div class="user-info">
-    <p>Email: <%= current_user.email %></p>
+  <div class="welcome-section">
+    <h1>Welcome to Your Dashboard</h1>
   </div>
 
-  <div class="actions">
-    <%= button_to "Logout", logout_path, method: :delete, class: 'btn-logout' %>
+  <div class="user-info">
+    <h2>Profile Information</h2>
+    <div class="info-grid">
+      <div class="info-item">
+        <label>Name:</label>
+        <p><%= current_user.name %></p>
+      </div>
+      <div class="info-item">
+        <label>Email:</label>
+        <p><%= current_user.email %></p>
+      </div>
+    </div>
+    
+    <div class="profile-actions">
+      <%= link_to "Edit Profile", edit_user_path(current_user), class: "btn btn-primary" %>
+    </div>
+  </div>
+
+  <div class="search-section">
+    <h3>Search Users</h3>
+    <%= render 'users/search_form' %>
   </div>
 </div>

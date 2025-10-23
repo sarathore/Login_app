@@ -1,0 +1,26 @@
+<div class="user-profile-container">
+  <div class="user-profile">
+    <h2>User Profile</h2>
+    
+    <div class="profile-info">
+      <div class="info-item">
+        <label>Name:</label>
+        <p><%= @user.name %></p>
+      </div>
+      
+      <div class="info-item">
+        <label>Email:</label>
+        <p><%= @user.email %></p>
+      </div>
+      
+      <div class="info-item">
+        <label>Member Since:</label>
+        <p><%= @user.created_at.strftime("%B %d, %Y") %></p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <%= link_to "Back", home_path, class: "btn btn-secondary" %>
+    </div>
+  </div>
+</div>
