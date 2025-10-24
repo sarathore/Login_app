@@ -10,14 +10,14 @@ class SessionsController < ApplicationController
         flash[:notice] = "Logged in successfully!"
         redirect_to home_path
       else
-        flash.now[:alert] = "Invalid email or password"
-        render :new
+        flash.now[:error] = "Invalid email or password"
+        render :new, status: :unprocessable_entity
       end
   end
 
   def destroy
     session[:user_id] = nil 
     flash[:notice] = "Logged out successfully!"
-    redirect_to login_path
+    redirect_to root_path
   end
 end

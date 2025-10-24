@@ -5,16 +5,14 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   # get "up" => "rails/health#show", as: :rails_health_check
 
-  root "sessions#new"
+root "sessions#new"
 
-  resources :users, expect: [:destroy] 
-  
-  get '/signup', to: 'users#new', as: :signup
+resources :users
 
-  resources :sessions
-  delete '/logout', to: 'sessions#destroy', as: :logout
+resources :sessions, only: [:new, :create, :destroy]
 
-  get "/home", to: "home#index", as: :home
+get "/home", to: "home#index", as: :home
+
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest

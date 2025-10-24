@@ -21,8 +21,8 @@
     </div>
   </div>
 
-  <div class="search-section">
-    <h3>Search Users</h3>
-    <%= render 'users/search_form' %>
+  <div class="delete-account">
+    <%= button_to "Delete My Account", user_path(current_user), method: :delete, 
+    data: { confirm: "Are you sure you want to delete your account?" } %>
   </div>
 </div>

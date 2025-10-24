@@ -5,15 +5,15 @@
     <div class="notice">
       <%= flash[:notice] %>
     </div>
-  <% end %>
+    <% end %>
 
-   <% if flash[:alert] %>
+    <% if flash[:alert] %>
     <div class="alert">
       <%= flash[:alert] %>
     </div>
-  <% end %>
+    <% end %>
 
-  <%= form_with url: login_session_path do |f| %>
+  <%= form_with url: sessions_path do |f| %>
     <div class="field">
       <%= f.label :email %>
       <%= f.email_field :email, class: 'form-control' %>
@@ -30,6 +30,6 @@
   <% end %>
 
   <div class="links">
-    <p>Don't have an account? <%= link_to "Sign up", signup_path %></p>
+    <p>Don't have an account? <%= link_to "Sign up", new_user_path %></p>
   </div>
 </div>

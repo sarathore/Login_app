@@ -1,0 +1,14 @@
+<h2>Delete Account</h2>
+
+<div class="alert alert-danger">
+  <h3>Warning!</h3>
+  <p>Are you sure you want to permanently delete your account? This action cannot be undone.</p>
+</div>
+
+<%= form_for @user, method: :delete do |f| %>
+  <div class="actions">
+    <%= f.submit "Yes, Delete My Account", class: "btn btn-danger", data: { confirm: "Are you absolutely sure? This action is permanent!" } %>
+  </div>
+<% end %>
+
+<%= link_to "Cancel", edit_user_path(@user), class: "btn btn-secondary" %>

@@ -12,7 +12,7 @@
     </div>
   <% end %>
 
-  <%= form_with model: @user, url: signup_path do |f| %>
+  <%= form_with model: @user do |f| %>
     <div class="field">
       <%= f.label :name %>
       <%= f.text_field :name, class: 'form-control' %>
@@ -34,6 +34,6 @@
   <% end %>
 
   <div class="links">
-    <p>Already have an account? <%= link_to "Login", login_path %></p>
+    <p>Already have an account? <%= link_to "Login", new_session_path %></p>
   </div>
 </div>

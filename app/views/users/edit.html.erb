@@ -1,5 +1,5 @@
 <div class="edit-profile-container">
-  <%= form_with(model: @user, url: profile_users_path, method: :patch, class: "form") do |f| %>
+  <%= form_with(model: @user, url: user_path, method: :patch, class: "form") do |f| %>
     <h2>Edit Your Profile</h2>
 
   <% if @user.errors.any? %>

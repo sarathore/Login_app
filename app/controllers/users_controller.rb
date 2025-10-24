@@ -1,5 +1,5 @@
 class UsersController < ApplicationController
-  before_action :require_login, only: [:index, :edit, :update, :show, :search]
+  before_action :require_login, except: [:new, :create]
 
   def index
     if params[:user_id].present?
@@ -18,7 +18,7 @@ class UsersController < ApplicationController
     @user = User.new(user_params)
     if @user.save 
       flash[:notice] = "Registration successful! Please log in."
-      redirect_to login_path
+      redirect_to new_session_path
     else
       render :new
     end
@@ -47,6 +47,19 @@ class UsersController < ApplicationController
       render :edit
     end
   end
+
+  def destroy
+    @user = current_user
+    if @user.destroy
+      reset_session
+      flash[:notice] = "Your account has been permanently deleted."
+      redirect_to new_session_path
+    else
+      flash[:alert] = "Unable to delete your account."
+      redirect_to home_path
+    end
+  end
+
 
   def show
     @user = User.find_by(id: params[:id])
